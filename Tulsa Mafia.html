@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tulsa Mafia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0907;--panel:#15120c;--paper:#ece3cf;--ink:#16120a;--gold:#d4af37;--dgold:#8a6d1c;--mute:#a99a78;--line:#3a311c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--paper);font:19px/1.7 "Cormorant Garamond",Georgia,serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#2a2108 0,transparent 65%);z-index:0}
+.dust{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.dust i{position:absolute;bottom:-160px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.10),transparent 70%);animation:rise 18s linear infinite}
+.dust i:nth-child(1){left:8%}.dust i:nth-child(2){left:38%;animation-duration:24s;animation-delay:-8s}.dust i:nth-child(3){left:68%;animation-duration:21s;animation-delay:-14s}
+@keyframes rise{to{transform:translateY(-120vh) scale(1.6);opacity:0}}
+h1,h2,h3{font-weight:700;margin:0}
+.type{font-family:"Special Elite","Courier New",monospace}
+#intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:var(--bg);animation:introOut 1s 3.1s forwards}
+#intro h1{font-size:clamp(44px,12vw,110px);color:var(--gold);letter-spacing:.06em;clip-path:inset(0 100% 0 0);animation:wipe 1.6s .5s forwards}
+#intro p{color:var(--mute);font-style:italic;font-size:22px;opacity:0;animation:fadein 1s 1.9s forwards;margin:8px 0 0}
+#intro .ln{height:2px;width:0;background:var(--gold);animation:grow 1.2s .2s forwards;margin-bottom:18px}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes grow{to{width:min(70vw,520px)}}
+@keyframes fadein{to{opacity:1}}
+@keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,9,7,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:thin}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:6px 14px;font-size:17px;transition:color .25s,background .25s}
+nav a:hover{color:var(--gold)}
+nav a.on{color:var(--bg);background:var(--gold)}
+body::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:rgba(10,9,7,.94);z-index:19}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:40px 20px 90px}
+.view{display:none}
+.view.on{display:block;animation:viewin .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes viewin{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+h2{font-size:clamp(34px,7vw,56px);color:var(--gold);margin-bottom:6px;line-height:1.1}
+.sub{color:var(--mute);font-style:italic;margin:0 0 26px;font-size:20px}
+.bar{height:2px;background:var(--gold);width:0;margin-bottom:22px}
+.view.on .bar{animation:grow2 1s .2s forwards}
+@keyframes grow2{to{width:120px}}
+p{margin:0 0 14px}
+ul{padding-left:1.1em;margin:0 0 14px}li{margin:5px 0}li::marker{color:var(--gold)}
+.hero{text-align:center;padding:30px 0}
+.hero h1{font-size:clamp(52px,13vw,120px);color:var(--gold);line-height:1;letter-spacing:.04em}
+.motto{font-size:clamp(22px,4vw,30px);font-style:italic;margin:18px auto 0;max-width:640px;color:var(--paper)}
+.hero .stamp{display:inline-block;margin-top:26px;border:3px solid var(--gold);color:var(--gold);padding:3px 16px;font-size:18px;transform:rotate(-4deg) scale(3);opacity:0}
+.view.on .stamp{animation:stamp .5s 3.6s cubic-bezier(.5,0,.8,1.3) forwards}
+body.seen .view.on .stamp{animation-delay:.6s}
+@keyframes stamp{to{transform:rotate(-4deg) scale(1);opacity:1}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:40px}
+.tiles a{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);color:var(--paper);text-decoration:none;transition:transform .3s,border-color .3s,background .3s}
+.tiles a:hover{transform:translateY(-4px);border-color:var(--gold);background:#1f1a0f}
+.tiles b{display:block;color:var(--gold);font-size:21px}
+.tiles span{color:var(--mute);font-size:16px;line-height:1.35;display:block}
+.file{background:var(--paper);color:var(--ink);padding:24px 28px;border-left:6px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.6);margin-bottom:22px}
+.view.on .file{animation:drop .8s .2s both cubic-bezier(.3,1.4,.5,1)}
+.view.on .file+.file{animation-delay:.6s}
+@keyframes drop{from{transform:rotate(-6deg) translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.file dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:8px 24px}
+.file dt{font-family:"Special Elite",monospace;font-size:15px;color:var(--dgold)}
+.file dd{margin:0;font-weight:700;font-size:21px}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px 20px;margin-bottom:12px;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--gold);transform:translateX(6px)}
+.card h3{color:var(--gold);font-size:23px}
+.card p{margin:4px 0 0;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* Ranks */
+.ranks{display:flex;flex-direction:column;align-items:center;gap:7px}
+.rank{display:flex;gap:14px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);padding:8px 14px;opacity:0;transform:translateX(-40px)}
+.rank em{font-style:normal;color:var(--dgold);font-family:"Special Elite",monospace;font-size:17px;min-width:2ch}
+.rank b{color:var(--gold);font-size:22px;white-space:nowrap}
+.rank span{color:var(--mute);font-size:16px;line-height:1.35}
+.rank.top{background:linear-gradient(90deg,#2a2108,var(--panel))}
+.view.on .rank{animation:slide .5s var(--d) forwards cubic-bezier(.3,1.3,.5,1)}
+@keyframes slide{to{opacity:1;transform:none}}
+/* Flip */
+.flip{perspective:900px;height:310px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip:hover .in,.flip:focus .in,.flip.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;padding:20px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.front{background:var(--panel);text-align:center;align-items:center}
+.front h3{font-size:32px;color:var(--gold)}
+.front span{color:var(--mute);font-style:italic}
+.back{background:var(--paper);color:var(--ink);transform:rotateY(180deg);font-size:17px;line-height:1.5}
+.back ul{margin:0}.back li::marker{color:var(--dgold)}
+/* Rules */
+.code{list-style:none;padding:0;counter-reset:r}
+.code li{counter-increment:r;padding:10px 16px 10px 52px;border-left:4px solid var(--gold);margin:9px 0;background:rgba(212,175,55,.07);opacity:0;transform:scale(1.2) rotate(-2deg);position:relative;font-size:19px;line-height:1.5}
+.code li::before{content:counter(r);position:absolute;left:14px;top:8px;color:var(--gold);font-weight:700;font-size:24px}
+.view.on .code li{animation:thud .4s var(--d) forwards cubic-bezier(.5,0,.8,1.2)}
+@keyframes thud{to{opacity:1;transform:none}}
+/* Timeline */
+.tl{position:relative;padding-left:44px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:14px;top:6px;width:2px;height:0;background:var(--gold)}
+.view.on .tl::before{animation:line 3s .2s forwards linear}
+@keyframes line{to{height:calc(100% - 30px)}}
+.step{position:relative;margin-bottom:26px;opacity:.15}
+.view.on .step{animation:lit .5s var(--d) forwards}
+@keyframes lit{to{opacity:1}}
+.step::before{content:attr(data-n);position:absolute;left:-44px;top:0;width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);color:var(--gold);text-align:center;line-height:26px;font-size:18px;font-weight:700}
+.step h3{color:var(--gold);font-size:24px}
+.step p{margin:0;color:var(--mute)}
+/* Table */
+.tbl{border-top:1px solid var(--line)}
+.tbl div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 4px;border-bottom:1px solid var(--line);opacity:0}
+.view.on .tbl div{animation:slide .5s var(--d) forwards;transform:translateX(30px)}
+.tbl span{color:var(--mute)}.tbl b{color:var(--gold);font-size:22px}
+.quote{font-size:clamp(24px,5vw,38px);font-style:italic;color:var(--gold);line-height:1.3;margin:18px 0}
+.cur::after{content:"|";animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.slogan{text-align:center;margin-top:44px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);padding:24px 8px}
+.slogan b{display:block;color:var(--gold);font-size:clamp(24px,5vw,36px);letter-spacing:.04em}
+.slogan span{color:var(--mute);font-style:italic;font-size:22px}
+.pager{display:flex;justify-content:space-between;margin-top:50px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{color:var(--gold);text-decoration:none;font-size:20px}.pager a:hover{text-decoration:underline}
+a:focus-visible,.flip:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.rank{width:100%!important;flex-wrap:wrap;gap:2px 12px}.file dl{grid-template-columns:1fr}.flip{height:280px}body{font-size:18px}.tbl div{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}#intro{display:none}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="ln"></div><h1>Tulsa Mafia</h1><p>Loyalty above everything.</p></div>
+<div class="dust"><i></i><i></i><i></i></div>
+<nav id="nav" aria-label="Abteilungen"></nav>
+<main>
+
+<section class="view" id="start" data-t="Start">
+<div class="hero">
+<h1>Tulsa Mafia</h1>
+<p class="sub" style="margin-top:10px">Offizielles Fraktionskonzept</p>
+<p class="motto">„Loyalität ist keine Option – sie ist eine Pflicht.“</p>
+<span class="stamp type">STRENG VERTRAULICH</span>
+</div>
+<div class="tiles" id="tiles"></div>
+</section>
+
+<section class="view" id="akte" data-t="Die Akte" data-s="Die Fraktion im Überblick">
+<h2>Die Akte</h2><p class="sub">Die Fraktion im Überblick</p><div class="bar"></div>
+<div class="file"><dl>
+<dt>Fraktionsname</dt><dd>Tulsa Mafia</dd>
+<dt>Fraktionsart</dt><dd>Organisierte Kriminalität / Mafia</dd>
+<dt>Standort</dt><dd>Tulsa</dd>
+<dt>Ausrichtung</dt><dd>Waffenhandel, Drogenhandel und organisierte Kriminalität</dd>
+<dt>Hauptfarben</dt><dd>Schwarz und Gold</dd>
+</dl></div>
+</section>
+
+<section class="view" id="geschichte" data-t="Geschichte" data-s="Der Ursprung der Familie">
+<h2>Hintergrundgeschichte</h2><p class="sub">Der Ursprung der Familie</p><div class="bar"></div>
+<p>Die Tulsa Mafia ist eine traditionsbewusste kriminelle Organisation, die ihren Ursprung in den dunkleren Kreisen der Stadt Tulsa hat. Was als kleiner Zusammenschluss von Personen mit gemeinsamen Interessen begann, entwickelte sich mit der Zeit zu einer strukturierten und einflussreichen Mafiafamilie.</p>
+<p>Die Organisation legt großen Wert auf Loyalität, Respekt, Zusammenhalt und Disziplin. Innerhalb der Familie hat jedes Mitglied seinen festen Platz und muss ihn sich durch Verhalten, Treue und Leistung verdienen.</p>
+<p>Die Tulsa Mafia will ihren Einfluss in der Stadt ausbauen und sich als ernstzunehmende Organisation etablieren. Im Mittelpunkt stehen der illegale Waffenhandel und Drogenhandel.</p>
+<div class="card"><h3>Kein Platz für Verrat</h3><p>Verrat, respektloses Verhalten gegenüber Familienmitgliedern und das Weitergeben interner Informationen werden nicht geduldet.</p></div>
+</section>
+
+<section class="view" id="ziele" data-t="Ziele" data-s="Wohin die Familie will">
+<h2>Ziele der Fraktion</h2><p class="sub">Wohin die Familie will</p><div class="bar"></div>
+<div class="grid2" id="goals"></div>
+</section>
+
+<section class="view" id="raenge" data-t="Rangordnung" data-s="Zwölf Ränge, vom Candidato zum Patron">
+<h2>Rangordnung</h2><p class="sub">Zwölf Ränge, die man sich durch Aktivität, Loyalität, Verantwortung und gutes Roleplay verdient</p><div class="bar"></div>
+<div class="ranks" id="ranks"></div>
+</section>
+
+<section class="view" id="aktivitaeten" data-t="Aktivitäten" data-s="Karten antippen oder überfahren">
+<h2>Aktivitäten</h2><p class="sub">Karten antippen oder überfahren</p><div class="bar"></div>
+<div class="grid2">
+<div class="flip" tabindex="0"><div class="in"><div class="face front"><h3>Waffenhandel</h3><span>Illegaler Handel im Roleplay</span></div><div class="face back"><p>Geschäftliche Kontakte, Verhandlungen und Konflikte um Handelsbeziehungen.</p></div></div></div>
+<div class="flip" tabindex="0"><div class="in"><div class="face front"><h3>Drogenhandel</h3><span>Eine fiktive Handelsstruktur</span></div><div class="face back"><p>Aufbau der Struktur, Verhandlungen mit anderen Gruppierungen und die Darstellung entsprechender krimineller Konflikte.</p></div></div></div>
+<div class="flip" tabindex="0"><div class="in"><div class="face front"><h3>Familienleben</h3><span>Mafia-interne Aktivitäten</span></div><div class="face back"><ul><li>Familienversammlungen</li><li>Geschäftstreffen</li><li>Rangbeförderungen</li><li>Gemeinsame Veranstaltungen</li><li>Interne Besprechungen</li></ul></div></div></div>
+<div class="flip" tabindex="0"><div class="in"><div class="face front"><h3>Diplomatie</h3><span>Beziehungen zu anderen</span></div><div class="face back"><p>Bündnisse, Verhandlungen mit anderen Fraktionen und Konflikte im realistischen, serverregelkonformen Roleplay.</p></div></div></div>
+</div>
+</section>
+
+<section class="view" id="regeln" data-t="Familienregeln" data-s="Zehn Pflichten jedes Mitglieds">
+<h2>Interne Familienregeln</h2><p class="sub">Jedes Mitglied verpflichtet sich zur Einhaltung</p><div class="bar"></div>
+<ul class="code" id="rules"></ul>
+</section>
+
+<section class="view" id="auftreten" data-t="Auftreten" data-s="Kleidung und Erkennungsmerkmale">
+<h2>Kleidung und Erkennungsmerkmale</h2><p class="sub">Ein einheitliches und gepflegtes Auftreten in Schwarz und Gold</p><div class="bar"></div>
+<div class="card"><h3>Standardkleidung</h3><p>Schwarze Anzüge, Hemden und elegante Schuhe.</p></div>
+<div class="card"><h3>Freizeitkleidung</h3><p>Dunkle Kleidung mit dezenten goldenen Erkennungsmerkmalen.</p></div>
+<div class="card"><h3>Erkennungsmerkmal</h3><p>Tulsa-Mafia-Logo oder einheitliches Familienabzeichen.</p></div>
+<div class="card"><h3>Familienveranstaltungen</h3><p>Es wird ein abgestimmtes Erscheinungsbild erwartet.</p></div>
+<div class="card"><h3>Rangabhängige Kleidung</h3><p>Kann durch die Führung festgelegt werden.</p></div>
+</section>
+
+<section class="view" id="aufnahme" data-t="Aufnahme" data-s="Fünf Schritte in die Familie">
+<h2>Aufnahmeverfahren</h2><p class="sub">Fünf Schritte in die Familie</p><div class="bar"></div>
+<div class="tl" id="steps"></div>
+</section>
+
+<section class="view" id="buendnisse" data-t="Bündnisse" data-s="Freunde und Feinde">
+<h2>Bündnisse und Feindschaften</h2><p class="sub">Freunde und Feinde</p><div class="bar"></div>
+<div class="grid2">
+<div><h3 style="color:var(--gold);font-size:28px;margin-bottom:8px">Bündnisse</h3>
+<p>Die Tulsa Mafia ist offen für diplomatische Beziehungen.</p>
+<ul><li>Gegenseitiger Respekt und klare Absprachen</li><li>Unterstützung bei gemeinsamen Roleplay-Projekten</li><li>Gemeinsame Veranstaltungen und Treffen</li><li>Absprachen zwischen den jeweiligen Führungen</li></ul></div>
+<div><h3 style="color:var(--gold);font-size:28px;margin-bottom:8px">Feindschaften</h3>
+<p>Sie entstehen nie ohne Grund.</p>
+<ul><li>Entstehen durch nachvollziehbare Roleplay-Situationen</li><li>Werden durch die Führung koordiniert</li><li>Keine grundlosen Angriffe oder unnötigen Provokationen</li><li>Konflikte werden fair und serverregelkonform ausgespielt</li></ul></div>
+</div>
+</section>
+
+<section class="view" id="fuehrung" data-t="Führung" data-s="Wer wofür verantwortlich ist">
+<h2>Führungsstruktur</h2><p class="sub">Die Leitung besteht aus dem Patron, seiner rechten Hand und den weiteren Führungskräften</p><div class="bar"></div>
+<div class="tbl" id="lead"></div>
+</section>
+
+<section class="view" id="schluss" data-t="Schlusswort" data-s="Was wir sein wollen">
+<h2>Schlusswort</h2><p class="sub">Was wir sein wollen</p><div class="bar"></div>
+<p class="quote cur" id="q" data-text="Nicht einfach eine weitere Mafia auf dem Server, sondern eine Organisation, die durch gutes Roleplay, Zusammenhalt und klare Struktur überzeugt."></p>
+<p>Die Tulsa Mafia soll eine langfristige, aktive und professionell geführte Fraktion sein. Wir möchten für unsere Mitglieder und für andere Fraktionen interessante und abwechslungsreiche Situationen schaffen. Fairness, Aktivität und die Einhaltung der Serverregeln bilden dafür die Grundlage.</p>
+<div class="slogan"><b>TULSA MAFIA</b><span>Eine Familie. Eine Ehre. Eine Loyalität.</span><br><span class="type" style="font-size:16px;color:var(--gold)">LOYALTY ABOVE EVERYTHING.</span></div>
+</section>
+
+<div class="pager"><a id="prev" href="#start"></a><a id="next" href="#start"></a></div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var goals=["Aufbau einer aktiven und langfristigen Mafiafraktion","Etablierung der Tulsa Mafia innerhalb der Stadt","Abwechslungsreiche und realistische Mafia-Rollenspiele","Aufbau von Kontakten zu anderen Gruppierungen","Organisation interner Familienveranstaltungen","Entwicklung einer klaren Hierarchie und Zuständigkeiten","Durchführung illegaler Geschäfte im Roleplay","Förderung des Zusammenhalts innerhalb der Familie"];
+$('goals').innerHTML=goals.map(function(g){return '<div class="card"><p style="color:var(--paper);margin:0">'+g+'</p></div>'}).join('');
+var ranks=[["Patron (Don)","Oberhaupt der gesamten Mafia. Trifft die wichtigsten Entscheidungen, vertritt die Familie nach außen und behält den Überblick."],["Mano derecha","Rechte Hand des Don. Unterstützt die Führung und vertritt den Don bei Abwesenheit."],["Contador","Verantwortlich für Finanzen, interne Abrechnungen und die wirtschaftliche Organisation."],["Diputado","Unterstützt die Führungsebene, übernimmt organisatorische Aufgaben und koordiniert die Mitglieder."],["El Asensor","Verantwortlich für die Weiterentwicklung der Mitglieder und die Betreuung der mittleren Führungsebene."],["Pereferido","Besonders angesehen, genießt großes Vertrauen und übernimmt wichtige Aufgaben."],["Companero","Erfahrenes Mitglied, unterstützt jüngere Mitglieder und trägt bei gemeinsamen Aktivitäten Verantwortung."],["Ascendente","Aufstrebendes Mitglied mit guten Leistungen und ersten zusätzlichen Verantwortungsbereichen."],["El Asociado","Vollwertiges Mitglied mit festen Aufgaben und Pflichten."],["Amigo","Hat sich bereits bewährt und wird zunehmend in die Familienstrukturen eingebunden."],["El Novato","Neues Mitglied, das Grundregeln, Strukturen und Abläufe kennenlernt."],["Candidato (Testphase)","Anwärter auf eine Mitgliedschaft. Wird bei Loyalität, Aktivität, Verhalten und Roleplay beobachtet."]];
+$('ranks').innerHTML=ranks.map(function(r,i){return '<div class="rank'+(i?'':' top')+'" style="width:'+(60+i*3.6)+'%;--d:'+(.2+i*.28)+'s"><em>'+(12-i)+'</em><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'}).join('');
+var rules=["Loyalität gegenüber der Familie steht an erster Stelle.","Anweisungen höherer Ränge sind zu respektieren.","Interne Informationen bleiben innerhalb der Organisation.","Respektlosigkeit gegenüber Familienmitgliedern wird nicht geduldet.","Eigenmächtige Entscheidungen mit großen Auswirkungen sind zu vermeiden.","Jedes Mitglied repräsentiert die Tulsa Mafia auch außerhalb gemeinsamer Aktivitäten.","Streitigkeiten werden intern und respektvoll geklärt.","Beförderungen erfolgen ausschließlich durch die Führungsebene.","Aktives und hochwertiges Roleplay wird vorausgesetzt.","Regelmäßige Teilnahme am Fraktionsleben wird erwartet."];
+$('rules').innerHTML=rules.map(function(r,i){return '<li style="--d:'+(.3+i*.5)+'s">'+r+'</li>'}).join('');
+var steps=[["Bewerbung","Interessenten stellen sich der Führung vor und erklären ihre Motivation."],["Kennenlernen","Ein persönliches Gespräch klärt Erwartungen und grundlegende Regeln."],["Testphase","Die Aufnahme erfolgt zunächst als Rang 1, Candidato."],["Bewertung","Aktivität, Verhalten, Loyalität und Roleplay werden in der Testphase beurteilt."],["Aufnahme","Bei erfolgreicher Testphase kann die Führung Beförderung und vollständige Aufnahme beschließen."]];
+$('steps').innerHTML=steps.map(function(s,i){return '<div class="step" data-n="'+(i+1)+'" style="--d:'+(.3+i*.6)+'s"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'}).join('');
+var lead=[["Gesamtleitung","Patron"],["Stellvertretung","Mano derecha"],["Finanzen","Contador"],["Organisation","Diputado"],["Mitgliederentwicklung","El Asensor"],["Mitgliederbetreuung","Companero"]];
+$('lead').innerHTML=lead.map(function(l,i){return '<div style="--d:'+(.3+i*.2)+'s"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>'}).join('');
+
+var views=[].slice.call(document.querySelectorAll('.view')),ids=views.map(function(v){return v.id});
+var nav=$('nav'),tiles=$('tiles');
+views.forEach(function(v){
+ var a=document.createElement('a');a.href='#'+v.id;a.textContent=v.dataset.t;a.dataset.id=v.id;nav.appendChild(a);
+ if(v.id!=='start'){var t=document.createElement('a');t.href='#'+v.id;t.innerHTML='<b>'+v.dataset.t+'</b><span>'+(v.dataset.s||'')+'</span>';tiles.appendChild(t);}
+});
+var timer;
+function type(el){clearInterval(timer);var txt=el.dataset.text,i=0;el.textContent='';el.classList.add('cur');
+ timer=setInterval(function(){i++;el.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(timer)},35)}
+function show(){
+ var id=(location.hash||'#start').slice(1);if(ids.indexOf(id)<0)id='start';
+ views.forEach(function(v){v.classList.toggle('on',v.id===id)});
+ [].forEach.call(nav.children,function(a){var on=a.dataset.id===id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+ var i=ids.indexOf(id),p=$('prev'),n=$('next');
+ p.style.visibility=i>0?'visible':'hidden';n.style.visibility=i<ids.length-1?'visible':'hidden';
+ if(i>0){p.href='#'+ids[i-1];p.textContent='‹ '+views[i-1].dataset.t}
+ if(i<ids.length-1){n.href='#'+ids[i+1];n.textContent=views[i+1].dataset.t+' ›'}
+ if(id==='schluss')type($('q'));
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',function(){document.body.classList.add('seen');show()});
+document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('f')})});
+show();
+})();
+</script>
+</body>
+</html>
